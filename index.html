@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LG Energy Solution | Strategic Scenario Analysis Dashboard</title>
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+
+  --color-success-rgb: 33, 128, 141;
+  --color-error-rgb: 192, 21, 47;
+  --color-warning-rgb: 168, 75, 47;
+  --color-info-rgb: 98, 108, 113;
+
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+
+    --color-bg-1: rgba(29, 78, 216, 0.15);
+    --color-bg-2: rgba(180, 83, 9, 0.15);
+    --color-bg-3: rgba(21, 128, 61, 0.15);
+    --color-bg-4: rgba(185, 28, 28, 0.15);
+    --color-bg-5: rgba(107, 33, 168, 0.15);
+    --color-bg-6: rgba(194, 65, 12, 0.15);
+    --color-bg-7: rgba(190, 24, 93, 0.15);
+    --color-bg-8: rgba(8, 145, 178, 0.15);
+
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+    --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+    --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+    --color-success-rgb: var(--color-teal-300-rgb);
+    --color-error-rgb: var(--color-red-400-rgb);
+    --color-warning-rgb: var(--color-orange-400-rgb);
+    --color-info-rgb: var(--color-gray-300-rgb);
+  }
+}
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+}
+
+html {
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+/* Dashboard specific styles */
+.dashboard-container {
+  min-height: 100vh;
+  background-color: var(--color-background);
+}
+
+.dashboard-header {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-16) var(--space-24);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.language-selector {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.lang-btn {
+  padding: var(--space-6) var(--space-12);
+  background-color: var(--color-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.lang-btn:hover {
+  background-color: var(--color-secondary-hover);
+}
+
+.lang-btn.active {
+  background-color: var(--color-primary);
+  color: var(--color-btn-primary-text);
+  border-color: var(--color-primary);
+}
+
+.dashboard-main {
+  padding: var(--space-24);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.section {
+  margin-bottom: var(--space-32);
+}
+
+.section-header {
+  margin-bottom: var(--space-16);
+}
+
+.section-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin: 0 0 var(--space-8) 0;
+}
+
+.section-subtitle {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-20);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-16);
+}
+
+.card-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.risk-badge {
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+}
+
+.risk-low {
+  background-color: rgba(var(--color-success-rgb), 0.15);
+  color: var(--color-success);
+  border: 1px solid rgba(var(--color-success-rgb), 0.25);
+}
+
+.risk-medium {
+  background-color: rgba(var(--color-warning-rgb), 0.15);
+  color: var(--color-warning);
+  border: 1px solid rgba(var(--color-warning-rgb), 0.25);
+}
+
+.risk-high {
+  background-color: rgba(var(--color-error-rgb), 0.15);
+  color: var(--color-error);
+  border: 1px solid rgba(var(--color-error-rgb), 0.25);
+}
+
+.risk-critical {
+  background-color: rgba(0, 0, 0, 0.8);
+  color: var(--color-red-400);
+  border: 1px solid var(--color-error);
+}
+
+.metric {
+  margin-bottom: var(--space-12);
+}
+
+.metric-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.metric-value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.metric-bar {
+  height: 8px;
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: var(--space-8);
+}
+
+.metric-bar-fill {
+  height: 100%;
+  background-color: var(--color-primary);
+  transition: width var(--duration-normal) var(--ease-standard);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-8);
+  margin-bottom: var(--space-20);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tab {
+  padding: var(--space-12) var(--space-20);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.tab:hover {
+  color: var(--color-text);
+}
+
+.tab.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.scenario-card {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-24);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.scenario-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.scenario-card.selected {
+  border-color: var(--color-primary);
+  background-color: var(--color-bg-1);
+}
+
+.probability-slider {
+  width: 100%;
+  margin: var(--space-16) 0;
+}
+
+.slider-container {
+  margin: var(--space-16) 0;
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-8);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.slider {
+  width: 100%;
+  height: 6px;
+  background: var(--color-secondary);
+  border-radius: var(--radius-full);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+.btn {
+  padding: var(--space-10) var(--space-20);
+  background-color: var(--color-primary);
+  color: var(--color-btn-primary-text);
+  border: none;
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.btn:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-secondary-hover);
+}
+
+.btn-small {
+  padding: var(--space-6) var(--space-12);
+  font-size: var(--font-size-sm);
+}
+
+.decision-option {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-20);
+  margin-bottom: var(--space-16);
+}
+
+.decision-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-16);
+}
+
+.decision-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-16);
+  margin-top: var(--space-16);
+}
+
+.decision-metric {
+  text-align: center;
+}
+
+.decision-metric-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+}
+
+.decision-metric-value {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.bias-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+}
+
+.alert-card {
+  background-color: var(--color-bg-4);
+  border-left: 4px solid var(--color-error);
+  padding: var(--space-16);
+  border-radius: var(--radius-base);
+  margin-bottom: var(--space-12);
+}
+
+.alert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-8);
+}
+
+.alert-title {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.alert-status {
+  font-size: var(--font-size-xs);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-full);
+  background-color: var(--color-error);
+  color: white;
+}
+
+.chart-container {
+  position: relative;
+  height: 300px;
+  margin-top: var(--space-16);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-16);
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: var(--space-12);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.comparison-table th {
+  background-color: var(--color-secondary);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.comparison-table td {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.indicator-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-12);
+}
+
+.indicator-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-base);
+  padding: var(--space-16);
+}
+
+.indicator-name {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-8);
+}
+
+.indicator-value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+}
+
+.action-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-16) 0;
+}
+
+.action-item {
+  background-color: var(--color-bg-1);
+  border-left: 3px solid var(--color-primary);
+  padding: var(--space-12) var(--space-16);
+  margin-bottom: var(--space-8);
+  border-radius: var(--radius-base);
+}
+
+.action-item-title {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+}
+
+.action-item-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tag {
+  display: inline-block;
+  padding: var(--space-4) var(--space-8);
+  background-color: var(--color-bg-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-text);
+  margin-right: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.assumptions-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-12) 0;
+}
+
+.assumptions-list li {
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--color-card-border-inner);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.assumptions-list li:before {
+  content: "→";
+  margin-right: var(--space-8);
+  color: var(--color-primary);
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-16);
+  margin-top: var(--space-16);
+}
+
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns: 1fr;
+  }
+  
+  .dashboard-header {
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+  
+  .language-selector {
+    flex-wrap: wrap;
+  }
+  
+  .impact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div style="display: flex; align-items: center; gap: var(--space-16);">
+                <h1 class="dashboard-title" data-i18n="title">LG Energy Solution</h1>
+                <div style="font-size: var(--font-size-sm); color: var(--color-text-secondary);" data-i18n="subtitle">Scenario Analysis Dashboard 2024-2026</div>
+            </div>
+            <div class="language-selector">
+                <button class="lang-btn" data-lang="ko">한국어</button>
+                <button class="lang-btn active" data-lang="en">English</button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard-main">
+            <!-- Section 1: Executive Summary -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="exec_title">Executive Summary Dashboard</h2>
+                    <p class="section-subtitle" data-i18n="exec_subtitle">Key metrics and current status overview</p>
+                </div>
+                <div class="grid grid-4" id="executiveGrid"></div>
+            </section>
+
+            <!-- Section 2: Ontology Visualization -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="ontology_title">Business Ontology &amp; Risk Chain</h2>
+                    <p class="section-subtitle" data-i18n="ontology_subtitle">Three-layer entity relationship and decision framework</p>
+                </div>
+                
+                <div class="tabs">
+                    <button class="tab active" data-tab="entities" data-i18n="tab_entities">Business Entities</button>
+                    <button class="tab" data-tab="risks" data-i18n="tab_risks">Risk Impact Chain</button>
+                    <button class="tab" data-tab="actions" data-i18n="tab_actions">Decision Actions</button>
+                </div>
+
+                <div id="ontologyContent">
+                    <div id="entitiesTab" class="tab-content">
+                        <div class="grid grid-3" id="entitiesGrid"></div>
+                    </div>
+                    <div id="risksTab" class="tab-content" style="display: none;">
+                        <div id="riskChainGrid"></div>
+                    </div>
+                    <div id="actionsTab" class="tab-content" style="display: none;">
+                        <div class="grid grid-2" id="actionsGrid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Early Warning Indicators -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="warning_title">Early Warning Indicators</h2>
+                    <p class="section-subtitle" data-i18n="warning_subtitle">Critical signals requiring immediate attention</p>
+                </div>
+                <div class="indicator-grid" id="indicatorGrid"></div>
+            </section>
+
+            <!-- Section 4: Multi-Scenario Planning -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="scenario_title">Multi-Scenario Strategic Planning</h2>
+                    <p class="section-subtitle" data-i18n="scenario_subtitle">Model alternative futures and prepare adaptive responses</p>
+                </div>
+                
+                <div class="tabs">
+                    <button class="tab active" data-tab="scenarios" data-i18n="tab_scenarios">Scenarios</button>
+                    <button class="tab" data-tab="comparison" data-i18n="tab_comparison">Comparison</button>
+                    <button class="tab" data-tab="decisions" data-i18n="tab_decisions">Decision Options</button>
+                </div>
+
+                <div id="tabContent">
+                    <!-- Scenarios Tab -->
+                    <div id="scenariosTab" class="tab-content">
+                        <div class="grid grid-2" id="scenarioGrid"></div>
+                    </div>
+
+                    <!-- Comparison Tab -->
+                    <div id="comparisonTab" class="tab-content" style="display: none;">
+                        <div class="card">
+                            <h3 class="card-title" data-i18n="comparison_title">Scenario Impact Comparison</h3>
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="metric">Metric</th>
+                                        <th data-i18n="baseline">Baseline</th>
+                                        <th data-i18n="geopolitical_shock">Geopolitical Shock</th>
+                                        <th data-i18n="regulatory_shift">Regulatory Shift</th>
+                                        <th data-i18n="systemic_crisis">Systemic Crisis</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="comparisonBody"></tbody>
+                            </table>
+                            <div class="chart-container">
+                                <canvas id="comparisonChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Decisions Tab -->
+                    <div id="decisionsTab" class="tab-content" style="display: none;">
+                        <div id="decisionOptions"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Historical Data Context -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="history_title">Historical Performance (2020-2024)</h2>
+                    <p class="section-subtitle" data-i18n="history_subtitle">5-year trend analysis and key inflection points</p>
+                </div>
+                <div class="card">
+                    <div class="chart-container" style="height: 400px;">
+                        <canvas id="historicalChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Real-Time Operational Response -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="operations_title">Operational Decision Hub</h2>
+                    <p class="section-subtitle" data-i18n="operations_subtitle">Dynamic action orchestration and real-time response</p>
+                </div>
+                
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3 class="card-title" data-i18n="active_disruptions">Active Disruptions</h3>
+                        <div id="disruptionsList"></div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="card-title" data-i18n="action_recommendations">Action Recommendations</h3>
+                        <ul class="action-list">
+                            <li class="action-item">
+                                <div class="action-item-title" data-i18n="action_now">NOW (1-week actions)</div>
+                                <div class="action-item-desc" data-i18n="action_now_desc">Activate alternative shipping routes, increase safety stock for critical components</div>
+                            </li>
+                            <li class="action-item">
+                                <div class="action-item-title" data-i18n="action_prepare">PREPARE (30-day actions)</div>
+                                <div class="action-item-desc" data-i18n="action_prepare_desc">Initiate supplier diversification discussions, review compliance documentation</div>
+                            </li>
+                            <li class="action-item">
+                                <div class="action-item-title" data-i18n="action_monitor">MONITOR (Key triggers)</div>
+                                <div class="action-item-desc" data-i18n="action_monitor_desc">Tariff announcement index &gt; 75, Supply chain stress index &gt; 65</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7: Bias Mitigation Framework -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="bias_title">Decision Governance &amp; Bias Mitigation</h2>
+                    <p class="section-subtitle" data-i18n="bias_subtitle">Structured framework to ensure objective evaluation</p>
+                </div>
+                
+                <div class="tabs">
+                    <button class="tab active" data-tab="assumptions" data-i18n="tab_assumptions">Assumption Matrix</button>
+                    <button class="tab" data-tab="devils" data-i18n="tab_devils">Devil's Advocate</button>
+                    <button class="tab" data-tab="crossfunc" data-i18n="tab_crossfunc">Cross-Functional Review</button>
+                    <button class="tab" data-tab="blindspots" data-i18n="tab_blindspots">Blind Spot Detection</button>
+                    <button class="tab" data-tab="decisionlog" data-i18n="tab_decisionlog">Decision Log</button>
+                </div>
+
+                <div id="biasTabContent">
+                    <!-- Assumptions Tab -->
+                    <div id="assumptionsTab" class="tab-content">
+                        <div id="assumptionsContent"></div>
+                    </div>
+
+                    <!-- Devils Advocate Tab -->
+                    <div id="devilsTab" class="tab-content" style="display: none;">
+                        <div id="devilsContent"></div>
+                    </div>
+
+                    <!-- Cross-Functional Tab -->
+                    <div id="crossfuncTab" class="tab-content" style="display: none;">
+                        <div id="crossfuncContent"></div>
+                    </div>
+
+                    <!-- Blind Spots Tab -->
+                    <div id="blindspotsTab" class="tab-content" style="display: none;">
+                        <div id="blindspotsContent"></div>
+                    </div>
+
+                    <!-- Decision Log Tab -->
+                    <div id="decisionlogTab" class="tab-content" style="display: none;">
+                        <div id="decisionlogContent"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
