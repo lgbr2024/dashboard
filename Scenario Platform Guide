@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=960, initial-scale=1.0">
+  <title>시나리오 기반 전략플랫폼 사용 매뉴얼</title>
+  <style>
+    :root {
+      --font-family: Arial, sans-serif;
+      --primary-dark: #0f172a;
+      --primary-accent: #38bdf8;
+      --primary-light: #f1f5f9;
+      --secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --surface-dark: #1e293b;
+      --card-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+    body {
+      font-family: var(--font-family);
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+    .slide {
+      width: 960px;
+      height: 540px;
+      margin: 0 auto 20px;
+      display: flex;
+      flex-direction: column;
+      background: #0f172a;
+      color: #f1f5f9;
+      border-radius: 0;
+      box-shadow: var(--card-shadow);
+      padding: 4rem;
+      overflow: hidden;
+      justify-content: flex-start;
+    }
+    h1, h2, h3 {
+      color: #38bdf8;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+      font-family: var(--font-family);
+    }
+    h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+    h2 { font-size: 2.25rem; }
+    h3 { font-size: 1.4rem; }
+    p, li {
+      color: #cbd5e1;
+      font-size: 1.25rem;
+      line-height: 1.5;
+    }
+    ul { margin-left: 2rem; margin-bottom: 1rem;}
+    .row { display: flex; flex-direction: row; gap: 2rem; }
+    .card-rect {
+      background: #1e293b;
+      padding: 2rem;
+      color: #f1f5f9;
+      box-shadow: var(--card-shadow);
+      flex: 1 1 0;
+      margin: 0 1rem 0 0; min-width: 0;
+    }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-8 { margin-bottom: 2rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-6 { gap: 1.5rem; }
+    .text-center { text-align: center;}
+    .text-accent { color: #38bdf8;}
+    .text-muted { color: #94a3b8;}
+  </style>
+</head>
+<body class="theme-dark">
+
+<!-- 1. 인트로/문제 정의 -->
+<section class="slide p-16 col center" style="background-color:#020617; color:#f1f5f9;">
+  <h1 class="text-6xl mb-4" style="color:#38bdf8;">시나리오 기반 전략플랫폼</h1>
+  <p class="text-2xl" style="color:#cbd5e1; margin-bottom: 2rem;">단선적 예측과 조직 편향을 뛰어넘는 실전 전략도구</p>
+  <ul>
+    <li>왜곡된 확신, 대증적 대응, 느린 변화 감각 → 조직의 실패 원인</li>
+    <li><b>시나리오</b>는 불확실성, 반대 의견, 외부 신호, 집단 편향까지 종합 감지·대응하는 체계</li>
+    <li class="mt-2 text-muted">실제 사례 : EV 투자 결정, ESS 전환, IRA/정책 변화 등</li>
+  </ul>
+  <p class="text-sm mt-8 text-center" style="color:#94a3b8;">2025년 12월 기준 | LGES 전략기획실 전용</p>
+</section>
+
+<!-- 2. 플랫폼 구조/현업 활용 플로우 -->
+<section class="slide p-16 col" style="background-color:#0f172a;color:#f1f5f9;">
+  <h2 class="mb-6" style="color:#38bdf8;">플랫폼 전체 흐름 및 실제 현업 활용</h2>
+  <div class="row gap-6">
+    <div class="card-rect">
+      <h3 style="color:#38bdf8;">① Executive Summary</h3>
+      <p>실적·경고 신호·의사결정 현황<br><span class="text-muted">경영진 스냅샷</span></p>
+      <ul>
+        <li>2025년 11월 현황부터 실시간 집계</li>
+        <li>예시: EV 부진, ESS 수요 견고 등</li>
+      </ul>
+    </div>
+    <div class="card-rect">
+      <h3 style="color:#38bdf8;">② 3-Bucket 시그널: 외부·내부·전략</h3>
+      <ul>
+        <li><b>External: </b>정책, 시장, 공급, 경쟁사 실적/신호</li>
+        <li><b>Internal: </b>재무·생산·조직·R&D 상세 데이터</li>
+        <li><b>Future: </b>시나리오, 로드맵, 전략옵션, 의사결정 기준</li>
+      </ul>
+    </div>
+    <div class="card-rect">
+      <h3 style="color:#38bdf8;">③ Decision Governance</h3>
+      <ul>
+        <li>가정 매트릭스, 반대 의견, 맹점 탐지</li>
+        <li>교차 부서 리뷰, 구조화된 변경 이력 기록</li>
+        <li>편향 및 의사결정 절차의 투명한 리뷰</li>
+      </ul>
+    </div>
+    <div class="card-rect">
+      <h3 style="color:#38bdf8;">④ 최근 활동/리뷰</h3>
+      <ul>
+        <li>주요 회의·의사결정·토론 실시간 추적</li>
+        <li>부서 cross-review/피드백 내장</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 시나리오·프레임워크·편향 완화 Deep Dive -->
+<section class="slide p-16 col" style="background-color:#0f172a;">
+  <h2 class="mb-6" style="color:#38bdf8;">핵심 기능: 시나리오 & 의사결정 프레임워크</h2>
+  <div class="row gap-6">
+    <div class="card-rect">
+      <h3>시나리오 플래닝</h3>
+      <ul>
+        <li>1. <b>Predetermined Elements</b>와 <b>Critical Uncertainties</b> 구분</li>
+        <li>2. 2x2 Matrix, 4가지 미래 시나리오·확률</li>
+        <li>3. <b>Early Warning</b>, <b>Decision Trigger</b>, 민감도 분석</li>
+        <li>4. 케이스 복기(실패/성공 사례) & Lessons Learned</li>
+      </ul>
+    </div>
+    <div class="card-rect">
+      <h3>의사결정 객관화 프레임워크</h3>
+      <ul>
+        <li>1. <b>가정 매트릭스</b>: 결정 근거별 확신도·영향·검증</li>
+        <li>2. <b>Devil's Advocate</b>: 반대/도전 의견 리뷰</li>
+        <li>3. <b>Cross-Functional</b>: 교차 부서 평가</li>
+        <li>4. <b>Bias/맹점 탐지</b>: 외부 벤치마크·편향 감지</li>
+        <li>5. <b>변경 이력/학습된 교훈 기록</b></li>
+      </ul>
+    </div>
+    <div class="card-rect">
+      <h3>경쟁사 벤치마크·조직 저항 관리</h3>
+      <ul>
+        <li>CATL/Panasonic/Samsung SDI 현황 및 전략 비교</li>
+        <li>이해관계자(Stakeholder) 저항 지점/설득 전략</li>
+        <li>외부 참고: McKinsey, BCG 시나리오 적용 프레임워크 등</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 실제 적용 사례 & Best Practice -->
+<section class="slide p-16 col" style="background-color:#0f172a;">
+  <h2 class="mb-8" style="color:#38bdf8;">실전 가이드: 실사용 베스트 프랙티스</h2>
+  <div class="row gap-6">
+    <div class="card-rect">
+      <h3>실전 사용 플로우 (예시)</h3>
+      <ul>
+        <li><b>주간</b>: 전 부서 의사결정·이슈 리뷰, 시나리오 Early Warning 점검</li>
+        <li><b>월간</b>: 경영진 전체 전략논의 / Capex/ESS 등 반복적 옵션 평가</li>
+        <li><b>분기별</b>: Lessons Learned/복기, 가정 매트릭스/프로세스 리뷰</li>
+      </ul>
+      <p class="text-muted">의사결정 직후·실패시 "왜 그랬나" 복기 필수</p>
+    </div>
+    <div class="card-rect">
+      <h3>실제 적용 이슈 Case</h3>
+      <ul>
+        <li>EV vs ESS 투자·Capex 배분, 신시장 진출</li>
+        <li>IRA/정책 변화 결정적 순간, R&D 우선순위</li>
+        <li>경쟁사 위기전략, 외부 충격(原재료/환율), 대규모 구조조정</li>
+      </ul>
+      <p class="text-muted">Fail Fast→회고→편향 컨트롤→시나리오로 재점검!</p>
+    </div>
+    <div class="card-rect">
+      <h3>함정 방지 & FAQ</h3>
+      <ul>
+        <li>"단선적 예측에 매몰되는 순간 언제인가?" <span class="text-muted">(재무 가정에만 집중할 때)</span></li>
+        <li>"편향은 어떻게 진단/차단하나?" <span class="text-muted">(Devil’s Advocate 조, 외부 데이터, 이의제기 쉬운 구조)</span></li>
+        <li>"복기/교훈은 어떻게 조직에 남기나?" <span class="text-muted">(Lessons Learned 통합, 의사결정 변경·실패 이유 함께 기록)</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
